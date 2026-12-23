@@ -1,0 +1,59 @@
+# M-09 recovery runs in the repository that owns the durable submissions.
+name: Submission Index Repair (M-09)
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only verify the index; do not commit'
+        required: false
+        default: true
+        type: boolean
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/submissions-index-repair.yml'
+      - 'scripts/rebuild-submission-index.mjs'
+      - 'scripts/rebuild-submission-index.test.mjs'
+permissions:
+  contents: read
+concurrency:
+  group: submission-index-repair
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: '24'
+      - name: Test recovery (3 runs)
+        run: |
+          for i in 1 2 3; do
+            node --test scripts/rebuild-submission-index.test.mjs
+          done
+      - name: Rebuild index from tracked records
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          if [ "$DRY_RUN" = true ]; then
+            node scripts/rebuild-submission-index.mjs
+            exit 0
+          fi
+          node scripts/rebuild-submission-index.mjs --write
+          if git diff --quiet -- submissions/index.json && [ -z "$(git status --porcelain -- submissions/index.json)" ]; then
+            echo "Index already matches durable records. No commit necessary."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- submissions/index.json
+          git commit -m 'index: rebuild from durable submissions (M-09 recovery)'
+          # A concurrent update causes a non-fast-forward rejection, never overwrite.
+          git push origin HEAD:refs/heads/main
