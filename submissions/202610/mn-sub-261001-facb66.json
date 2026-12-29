@@ -1,7 +1,7 @@
 {
  "id": "mn-sub-261001-facb66",
  "verdict": "accepted",
- "status": "certified-L1.5 (auto-scan + claims verified) — pending L2 review",
+ "status": "superseded — historical L1.5 result; replaced by Beacon at its canonical endpoint",
  "skill": {
   "name": "chorus-host",
   "version": "1.0.0",
@@ -55,7 +55,16 @@
  "submitted_at": "2026-10-01T04:29:51.489083Z",
  "submitted_by": "bulk-import",
  "merge": {
-  "eligible": true,
-  "catalog_slug": "chorus-host"
+  "eligible": false,
+  "catalog_slug": "chorus-host",
+  "why_not": "Superseded by newly evaluated Beacon endpoint; retain historical record only"
+ },
+ "supersession": {
+  "replacement_id": "mn-sub-261229-981f2cb50f88ea4bd6b58862",
+  "replacement_endpoint": "https://beacon.host/mcp",
+  "replacement_url": "https://www.marketnow.site/api/submissions?id=mn-sub-261229-981f2cb50f88ea4bd6b58862",
+  "previous_status": "certified-L1.5 (auto-scan + claims verified) — pending L2 review",
+  "reason": "Publisher-confirmed rebrand and endpoint change; original evidence retained",
+  "date": "2026-12-29"
  }
 }
