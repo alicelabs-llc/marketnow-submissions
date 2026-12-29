@@ -6,7 +6,7 @@
   "name": "chorus-host",
   "version": "1.0.0",
   "description": "Name: chorus.host Type: Remote MCP server (Streamable HTTP), hosted Endpoint: https://chorus.host/mcp (no auth required; optional `Authorization: Bearer chk_...` to publish to an account) Repository: https://github.com/chorus-host/skill (MIT) Website: https://chorus.host Docs: https://chorus.host/docs Official MCP Registry: `host.chorus/mcp` Description: Publish HTML, static sites and files to `<slug>.chorus.host`, and deploy Cloudflare Workers backends to `<slug>.worker.chorus.host`, from any a",
-  "author": "ansh",
+  "author": "Beacon",
   "category": "Developer Tools",
   "runtime": "other",
   "tags": [
@@ -63,6 +63,7 @@
   "replacement_id": "mn-sub-261229-981f2cb50f88ea4bd6b58862",
   "replacement_endpoint": "https://beacon.host/mcp",
   "replacement_url": "https://www.marketnow.site/api/submissions?id=mn-sub-261229-981f2cb50f88ea4bd6b58862",
+  "previous_author": "ansh",
   "previous_status": "certified-L1.5 (auto-scan + claims verified) — pending L2 review",
   "reason": "Publisher-confirmed rebrand and endpoint change; original evidence retained",
   "date": "2026-12-29"
