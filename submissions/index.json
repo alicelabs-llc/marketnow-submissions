@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T19:53:25.540Z",
+ "updated_at": "2026-12-29T16:51:53.708Z",
  "regenerated_by": "scripts/regen-submission-index.mjs (M-09 recovery)",
  "regenerated_from_tree_count": 2938,
  "entries": [
@@ -6392,11 +6392,11 @@
    "version": "1.0.0",
    "author": "ansh",
    "verdict": "accepted",
-   "status": "certified-L1.5 (auto-scan + claims verified) — pending L2 review",
+   "status": "superseded — historical L1.5 result; replaced by Beacon at its canonical endpoint",
    "trust": 46,
    "submitted_at": "2026-10-01T04:29:51.489083Z",
    "from": null,
-   "eligible": true,
+   "eligible": false,
    "path": "submissions/202610/mn-sub-261001-facb66.json"
   },
   {
